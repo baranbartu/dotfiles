@@ -5,9 +5,12 @@ if has("nvim")
   endfunction
 
   Plug 'zchee/deoplete-jedi'
-  Plug 'zchee/deoplete-go'
   Plug 'Shougo/neco-vim'
+
+  " WARNING: gocode needs be installed
   Plug 'Shougo/deoplete.nvim', { 'do': function('DoRemote') }
+  Plug 'deoplete-plugins/deoplete-go', { 'do': 'make'}
+
 else
   call plug#begin('~/.config/nvim/plugged_vim')
   Plug 'tpope/vim-sensible'
@@ -43,6 +46,9 @@ Plug 'christoomey/vim-tmux-navigator'
 Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
 Plug 'junegunn/fzf.vim'
 
+" linting
+Plug 'dense-analysis/ale'
+
 " vim interface
 " Plug 'lifepillar/vim-solarized8'
 Plug 'frankier/neovim-colors-solarized-truecolor-only'
@@ -56,7 +62,6 @@ Plug 'tpope/vim-jdaddy'
 Plug 'jelera/vim-javascript-syntax'
 Plug 'maksimr/vim-jsbeautify'
 Plug 'ternjs/tern_for_vim'
-Plug 'Valloric/YouCompleteMe'
 
 " misc
 Plug 'Shougo/vimproc.vim', {'do': 'make'}
@@ -81,5 +86,9 @@ Plug 'mattn/emmet-vim'
 
 " blade.php
 Plug 'jwalton512/vim-blade'
+
+" yaml
+Plug 'Yggdroot/indentLine'
+Plug 'pedrohdz/vim-yaml-folds'
 
 call plug#end()

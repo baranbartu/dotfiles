@@ -42,8 +42,8 @@ set hlsearch
 
 " Make Vim to handle long lines nicely.
 set wrap
-set textwidth=79
-set colorcolumn=80
+set textwidth=99
+set colorcolumn=100
 
 set completeopt=menu,noinsert,noselect
 
@@ -216,6 +216,8 @@ augroup omni
   autocmd FileType javascript setlocal omnifunc=javascriptcomplete#CompleteJS
   autocmd FileType xml setlocal omnifunc=xmlcomplete#CompleteTags
   autocmd FileType haskell setlocal omnifunc=necoghc#omnifunc
+
+  call deoplete#custom#option('omni_patterns', { 'go': '[^. *\t]\.\w*'})
 augroup END
 
 let g:tagbar_type_rust = {
@@ -277,3 +279,19 @@ endif
 " autocmd
 au FileType dart setl sw=2 sts=2 et
 au FileType blade setl sw=2 sts=2 et
+
+" yaml
+autocmd FileType yaml setlocal ts=2 sts=2 sw=2 expandtab
+
+" Yggdroot/indentLine
+let g:indentLine_char = '⦙'
+
+" pedrohdz/vim-yaml-folds
+" yaml,python (maybe other languages as well, should be checked)
+set foldlevelstart=20
+
+" dense-analysis/ale
+let g:ale_echo_msg_format = '[%linter%] %s [%severity%]'
+let g:ale_sign_error = '?'
+let g:ale_sign_warning = '?'
+let g:ale_lint_on_text_changed = 'never'

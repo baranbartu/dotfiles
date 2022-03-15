@@ -57,7 +57,7 @@ function! s:general_bindings()
 	" files
 	nmap <leader>ft <ESC>:TagbarToggle<cr>
 	nmap <leader>fs <ESC>:w<cr>
-	nnoremap <silent> <leader>gb <ESC>:Gblame<cr>
+	nnoremap <silent> <leader>gb <ESC>:Git blame<cr>
 	nnoremap <silent> <leader>ff :FFFiles<cr>
 	nnoremap <silent> <leader>fg :FFGFiles?<cr>
 	nnoremap <silent> <leader>fj :<C-u>Unite -auto-resize -buffer-name=junk junkfile junkfile/new<cr>
@@ -118,6 +118,9 @@ function! s:general_bindings()
 			\ ? substitute(g:colors_name, 'dark', 'light', '')
 			\ : substitute(g:colors_name, 'light', 'dark', '')
 			\ )<cr>
+
+  inoremap <expr> <C-j> pumvisible() ? "\<C-N>" : "\<C-j>"
+  inoremap <expr> <C-k> pumvisible() ? "\<C-P>" : "\<C-k>"
 endfunction
 
 augroup bindings
