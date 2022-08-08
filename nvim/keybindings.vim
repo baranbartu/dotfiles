@@ -135,3 +135,5 @@ augroup bindings
 augroup END
 
 nnoremap <silent><bs> :nohlsearch<CR>
+
+noreabbrev ipdb __import__("ipdb").set_trace()
