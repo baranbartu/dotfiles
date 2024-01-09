@@ -1,15 +1,10 @@
 if has("nvim")
   call plug#begin('~/.config/nvim/plugged')
-  function! DoRemote(arg)
-    UpdateRemotePlugins
-  endfunction
 
   Plug 'zchee/deoplete-jedi'
   Plug 'Shougo/neco-vim'
 
-  " WARNING: gocode needs be installed
-  Plug 'Shougo/deoplete.nvim', { 'do': function('DoRemote') }
-  Plug 'deoplete-plugins/deoplete-go', { 'do': 'make'}
+  Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
 
 else
   call plug#begin('~/.config/nvim/plugged_vim')
@@ -50,7 +45,6 @@ Plug 'junegunn/fzf.vim'
 Plug 'dense-analysis/ale'
 
 " vim interface
-" Plug 'lifepillar/vim-solarized8'
 Plug 'frankier/neovim-colors-solarized-truecolor-only'
 
 " python
@@ -74,7 +68,7 @@ Plug 'eagletmt/ghcmod-vim', {'for': 'haskell'}
 Plug 'eagletmt/neco-ghc', {'for': 'haskell'}
 
 " golang
-Plug 'fatih/vim-go', {'for': 'go'}
+Plug 'fatih/vim-go', {'for': 'go', 'do': ':GoUpdateBinaries'}
 
 " rust-lang
 Plug 'rust-lang/rust.vim', {'for': 'rust'}

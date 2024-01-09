@@ -150,7 +150,7 @@ augroup END
 augroup programming_au
   autocmd!
   autocmd FileType ruby,vim,jade,stylus setlocal ts=2 sts=2 sw=2
-  autocmd FileType javascript,lua setlocal ts=2 sts=2 sw=2
+  autocmd FileType javascript,typescript,lua setlocal ts=2 sts=2 sw=2
   autocmd FileType html,htmldjango setlocal nowrap ts=2 sts=2 sw=2
   autocmd FileType snippet,snippets setlocalocal noexpandtab
   autocmd BufEnter *.rss,*.atom,*.odrl setf xml
@@ -295,3 +295,7 @@ let g:ale_echo_msg_format = '[%linter%] %s [%severity%]'
 let g:ale_sign_error = '?'
 let g:ale_sign_warning = '?'
 let g:ale_lint_on_text_changed = 'never'
+
+" https://jameschambers.co.uk/vim-typescript-slow
+" Temporary solution for slow typescript syntax highlighting issue
+set re=0
