@@ -136,4 +136,20 @@ augroup END
 
 nnoremap <silent><bs> :nohlsearch<CR>
 
+function! s:delete_current_file()
+  " Get the current file path
+  let current_file = expand("%")
+  " Print the file name
+  echo 'Current file is being deleted: ' . current_file
+  " Confirm deletion
+  if input('Delete ' . current_file . '? (y/n): ') ==? 'y'
+    " Delete the file
+    call delete(current_file)
+    " Delete the buffer
+    bdelete!
+  endif
+endfunction
+
+nnoremap <silent> <leader>df :call <SID>delete_current_file()<CR>
+
 noreabbrev ipdb __import__("ipdb").set_trace()

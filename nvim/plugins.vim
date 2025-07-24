@@ -85,4 +85,7 @@ Plug 'jwalton512/vim-blade'
 Plug 'Yggdroot/indentLine'
 Plug 'pedrohdz/vim-yaml-folds'
 
+" tabnin
+Plug 'codota/tabnine-nvim', { 'do': './dl_binaries.sh https://tabnine.stg-teeny-toes.cell.us.nr-ops.net/update' }
+
 call plug#end()

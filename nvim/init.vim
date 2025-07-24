@@ -120,9 +120,11 @@ if $ITERM_PROFILE =~? 'light'
 else
   set background=dark
 endif
-" colorscheme solarized8_dark
-colorscheme solarized
-" colorscheme busierbee
+ "colorscheme solarized8_dark
+"colorscheme solarized
+"colorscheme busierbee
+"colorscheme zekzekus
+colorscheme bbd
 
 syntax sync minlines=256
 highlight clear VertSplit
@@ -299,3 +301,21 @@ let g:ale_lint_on_text_changed = 'never'
 " https://jameschambers.co.uk/vim-typescript-slow
 " Temporary solution for slow typescript syntax highlighting issue
 set re=0
+
+lua << EOF
+local tabnine_enterprise_host = "https://tabnine.stg-teeny-toes.cell.us.nr-ops.net"
+
+require('tabnine').setup({
+  disable_auto_comment = true,
+  accept_keymap = "<C-o>",
+  dismiss_keymap = "<C-]>",
+  debounce_ms = 800,
+  suggestion_color = { gui = "#808080", cterm = 244 },
+  codelens_color = { gui = "#808080", cterm = 244 },
+  codelens_enabled = true,
+  exclude_filetypes = { "TelescopePrompt", "NvimTree" },
+  log_file_path = nil,
+  tabnine_enterprise_host = tabnine_enterprise_host,
+  ignore_certificate_errors = false,
+})
+EOF
