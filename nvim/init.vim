@@ -175,98 +175,17 @@ let g:netrw_liststyle=3
 
 " ========== Plugin Settings =========="
 
-" neomake syntax checker settings
-let g:neomake_open_list = 2
-augroup neomake_au
-  autocmd!
-  autocmd BufWritePost *.hs Neomake
-  autocmd BufWritePost *.py Neomake
-  autocmd BufWritePost *.rs Neomake
-  autocmd BufWritePost *.go Neomake
-  autocmd BufWritePost *.vim Neomake
-  autocmd BufWritePost *.rb Neomake
-augroup END
-
-" snipmate trigger key modified because conflicts with youcompleteme
 let g:UltiSnipsExpandTrigger="<C-j>"
 let g:UltiSnipsJumpForwardTrigger="<c-b>"
 let g:UltiSnipsJumpBackwardTrigger="<c-z>"
 
-" unite
-let s:cache_dir = '~/.nvimtmp/cache'
-function! s:get_cache_dir(suffix)
-  return resolve(expand(s:cache_dir . '/' . a:suffix))
-endfunction
-" call unite#filters#matcher_default#use(['matcher_fuzzy'])
-call unite#filters#sorter_default#use(['sorter_selecta'])
-
-call unite#custom#profile('default', 'context', {
-      \ 'start_insert': 1,
-      \ 'short_source_names': 1,
-      \ 'direction': 'botright',
-      \ 'prompt': '> ',
-      \ 'cursor_line_highlight': 'TabLine',
-      \ 'winheight': 10,
-      \ })
-
-let g:unite_data_directory=s:get_cache_dir('unite')
-let g:unite_source_history_yank_enable=1
-
-let g:junkfile#directory=s:get_cache_dir('junk')
-
-" jedi-vim
-" let g:jedi#auto_vim_configuration = 0
-" let g:jedi#use_tabs_not_buffers = 0
-" let g:jedi#show_call_signatures = 0
-
-" " ---- Per-project Python for jedi-vim (safe, no breakage) ----
-" function! s:project_python() abort
-"   let l:git = finddir('.git', expand('%:p:h') . ';')
-"   let l:root = empty(l:git) ? getcwd() : fnamemodify(l:git, ':h')
-
-"   let l:venv_py = fnamemodify(l:root . '/.venv/bin/python', ':p')
-"   if filereadable(l:venv_py)
-"     return l:venv_py
-"   endif
-
-"   if executable('pyenv')
-"     let l:py = trim(system('pyenv which -a python 2>/dev/null | head -n1'))
-"     if v:shell_error == 0 && filereadable(l:py)
-"       return l:py
-"     endif
-"   endif
-"   return ''
-" endfunction
-
-" function! s:jedi_apply_env() abort
-"   let l:py = s:project_python()
-"   if !empty(l:py)
-"     let g:jedi#environment_path = l:py
-"   else
-"     unlet! g:jedi#environment_path
-"   endif
-" endfunction
-
-" augroup jedi_env
-"   autocmd!
-"   autocmd FileType python call s:jedi_apply_env()
-" augroup END
-
-" let g:jedi#use_splits_not_buffers = 'v'
-" let g:jedi#use_splits_not_buffers = 'right'  " valid: top|left|right|bottom|winwidth
-" let g:jedi#use_splits_not_buffers = 0
-" unlet g:jedi#use_splits_not_buffers
-" let g:jedi#goto_command = 'edit'
+let g:junkfile#directory = expand('~/.nvimtmp/cache/junk')
 
 augroup omni
   autocmd!
   autocmd FileType css setlocal omnifunc=csscomplete#CompleteCSS
-  autocmd FileType html,htmldjango,markdown setlocal omnifunc=htmlcomplete#CompleteTags
-  autocmd FileType javascript setlocal omnifunc=javascriptcomplete#CompleteJS
+  autocmd FileType html,markdown setlocal omnifunc=htmlcomplete#CompleteTags
   autocmd FileType xml setlocal omnifunc=xmlcomplete#CompleteTags
-  autocmd FileType haskell setlocal omnifunc=necoghc#omnifunc
-
-  call deoplete#custom#option('omni_patterns', { 'go': '[^. *\t]\.\w*'})
 augroup END
 
 let g:tagbar_type_rust = {
@@ -291,15 +210,8 @@ let g:go_doc_keywordprg_enabled = 0
 let g:go_fmt_command = 'goimports'
 let g:go_imports_mode = 'goimports'
 
-" rust racer
-let g:racer_no_default_keymappings = 1
-
 " smartclose
 let g:smartclose_set_default_mapping = 0
-
-" supertab
-let g:SuperTabDefaultCompletionType = "context"
-let g:SuperTabContextDefaultCompletionType = "<c-n>"
 
 if has("nvim")
   let g:python_host_skip_check=1
@@ -313,7 +225,6 @@ if has("nvim")
 
   " let g:jedi#auto_initialization = 0
   " let g:jedi#completions_enabled = 0
-  let g:deoplete#enable_at_startup = 1
 else
   " let g:jedi#auto_initialization = 1
   " let g:jedi#popup_on_dot = 0
@@ -333,25 +244,10 @@ if filereadable(glob("~/.config/nvim/keybindings.vim"))
   source ~/.config/nvim/keybindings.vim
 endif
 
-" autocmd
-au FileType dart setl sw=2 sts=2 et
-au FileType blade setl sw=2 sts=2 et
-
 " yaml
 autocmd FileType yaml setlocal ts=2 sts=2 sw=2 expandtab
 
-" Yggdroot/indentLine
-let g:indentLine_char = '⦙'
-
-" pedrohdz/vim-yaml-folds
-" yaml,python (maybe other languages as well, should be checked)
 set foldlevelstart=20
-
-" dense-analysis/ale
-let g:ale_echo_msg_format = '[%linter%] %s [%severity%]'
-let g:ale_sign_error = '?'
-let g:ale_sign_warning = '?'
-let g:ale_lint_on_text_changed = 'never'
 
 " https://jameschambers.co.uk/vim-typescript-slow
 " Temporary solution for slow typescript syntax highlighting issue
