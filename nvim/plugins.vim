@@ -48,8 +48,11 @@ Plug 'dense-analysis/ale'
 Plug 'frankier/neovim-colors-solarized-truecolor-only'
 
 " python
-Plug 'davidhalter/jedi-vim', {'for': 'python'}
+" Plug 'davidhalter/jedi-vim', {'for': 'python'}
 Plug 'hynek/vim-python-pep8-indent', {'for': 'python'}
+Plug 'neovim/nvim-lspconfig'
+Plug 'williamboman/mason.nvim', {'branch': 'main'}
+Plug 'williamboman/mason-lspconfig.nvim', {'branch': 'main'}
 
 " javascript
 Plug 'tpope/vim-jdaddy'
@@ -85,7 +88,7 @@ Plug 'jwalton512/vim-blade'
 Plug 'Yggdroot/indentLine'
 Plug 'pedrohdz/vim-yaml-folds'
 
-" tabnin
-Plug 'codota/tabnine-nvim', { 'do': './dl_binaries.sh https://tabnine.stg-teeny-toes.cell.us.nr-ops.net/update' }
+" tabnine
+"Plug 'codota/tabnine-nvim', { 'do': './dl_binaries.sh https://tabnine.stg-teeny-toes.cell.us.nr-ops.net/update' }
 
 call plug#end()

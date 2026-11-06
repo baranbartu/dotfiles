@@ -58,7 +58,14 @@ set foldlevel=99
 set title
 
 " Make pasting done without any indentation break."
-set pastetoggle=<F3>
+" set pastetoggle=<F3>
+if exists('&pastetoggle')
+  try
+    set pastetoggle=<F3>
+  catch /^Vim\%((\a\+)\)\=:E519/
+    " Key not supported in this terminal – skip
+  endtry
+endif
 
 " Make Vim able to edit crontab files again.
 set backupskip=/tmp/*,/private/tmp/*"
@@ -154,6 +161,7 @@ augroup programming_au
   autocmd FileType ruby,vim,jade,stylus setlocal ts=2 sts=2 sw=2
   autocmd FileType javascript,typescript,lua setlocal ts=2 sts=2 sw=2
   autocmd FileType html,htmldjango setlocal nowrap ts=2 sts=2 sw=2
+  autocmd FileType sh,zsh setlocal ts=2 sts=2 sw=2 expandtab
   autocmd FileType snippet,snippets setlocalocal noexpandtab
   autocmd BufEnter *.rss,*.atom,*.odrl setf xml
   autocmd BufEnter *.pkb,*.pks,*.tpb,*.tps,*.prc set ft=plsql
@@ -207,9 +215,48 @@ let g:unite_source_history_yank_enable=1
 let g:junkfile#directory=s:get_cache_dir('junk')
 
 " jedi-vim
-let g:jedi#auto_vim_configuration = 0
-let g:jedi#use_tabs_not_buffers = 0
-let g:jedi#show_call_signatures = 0
+" let g:jedi#auto_vim_configuration = 0
+" let g:jedi#use_tabs_not_buffers = 0
+" let g:jedi#show_call_signatures = 0
+
+" " ---- Per-project Python for jedi-vim (safe, no breakage) ----
+" function! s:project_python() abort
+"   let l:git = finddir('.git', expand('%:p:h') . ';')
+"   let l:root = empty(l:git) ? getcwd() : fnamemodify(l:git, ':h')
+
+"   let l:venv_py = fnamemodify(l:root . '/.venv/bin/python', ':p')
+"   if filereadable(l:venv_py)
+"     return l:venv_py
+"   endif
+
+"   if executable('pyenv')
+"     let l:py = trim(system('pyenv which -a python 2>/dev/null | head -n1'))
+"     if v:shell_error == 0 && filereadable(l:py)
+"       return l:py
+"     endif
+"   endif
+"   return ''
+" endfunction
+
+" function! s:jedi_apply_env() abort
+"   let l:py = s:project_python()
+"   if !empty(l:py)
+"     let g:jedi#environment_path = l:py
+"   else
+"     unlet! g:jedi#environment_path
+"   endif
+" endfunction
+
+" augroup jedi_env
+"   autocmd!
+"   autocmd FileType python call s:jedi_apply_env()
+" augroup END
+
+" let g:jedi#use_splits_not_buffers = 'v'
+" let g:jedi#use_splits_not_buffers = 'right'  " valid: top|left|right|bottom|winwidth
+" let g:jedi#use_splits_not_buffers = 0
+" unlet g:jedi#use_splits_not_buffers
+" let g:jedi#goto_command = 'edit'
 
 augroup omni
   autocmd!
@@ -256,12 +303,12 @@ if has("nvim")
 
   let $NVIM_TUI_ENABLE_CURSOR_SHAPE=1
 
-  let g:jedi#auto_initialization = 0
-  let g:jedi#completions_enabled = 0
+  " let g:jedi#auto_initialization = 0
+  " let g:jedi#completions_enabled = 0
   let g:deoplete#enable_at_startup = 1
 else
-  let g:jedi#auto_initialization = 1
-  let g:jedi#popup_on_dot = 0
+  " let g:jedi#auto_initialization = 1
+  " let g:jedi#popup_on_dot = 0
 
   set clipboard+=unnamed
   set mouse=a
@@ -302,20 +349,20 @@ let g:ale_lint_on_text_changed = 'never'
 " Temporary solution for slow typescript syntax highlighting issue
 set re=0
 
-lua << EOF
-local tabnine_enterprise_host = "https://tabnine.stg-teeny-toes.cell.us.nr-ops.net"
-
-require('tabnine').setup({
-  disable_auto_comment = true,
-  accept_keymap = "<C-o>",
-  dismiss_keymap = "<C-]>",
-  debounce_ms = 800,
-  suggestion_color = { gui = "#808080", cterm = 244 },
-  codelens_color = { gui = "#808080", cterm = 244 },
-  codelens_enabled = true,
-  exclude_filetypes = { "TelescopePrompt", "NvimTree" },
-  log_file_path = nil,
-  tabnine_enterprise_host = tabnine_enterprise_host,
-  ignore_certificate_errors = false,
-})
-EOF
+"lua << EOF
+"local tabnine_enterprise_host = "https://tabnine.stg-teeny-toes.cell.us.nr-ops.net"
+"
+"require('tabnine').setup({
+"  disable_auto_comment = true,
+"  accept_keymap = "<C-o>",
+"  dismiss_keymap = "<C-]>",
+"  debounce_ms = 800,
+"  suggestion_color = { gui = "#808080", cterm = 244 },
+"  codelens_color = { gui = "#808080", cterm = 244 },
+"  codelens_enabled = true,
+"  exclude_filetypes = { "TelescopePrompt", "NvimTree" },
+"  log_file_path = nil,
+"  tabnine_enterprise_host = tabnine_enterprise_host,
+"  ignore_certificate_errors = false,
+"})
+"EOF

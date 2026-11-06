@@ -14,12 +14,21 @@ function! s:unite_bindings()
   nnoremap <silent><buffer><expr> <C-v> unite#do_action('vsplit')
 endfunction
 
+" function! s:python_bindings()
+"   " nnoremap <silent> <leader>md :call jedi#goto()<cr>
+"   " nnoremap <silent> <leader>mD :vs<cr><C-w><C-l>:call jedi#goto()<cr>
+"   " nnoremap <silent> <leader>mg :call jedi#goto_assignments()<cr>
+"   " nnoremap <silent> <leader>mr :call jedi#rename()<cr>
+"   " nnoremap <silent> <leader>mn :call jedi#usages()<cr>
+"   nnoremap <silent> <leader>mV :VirtualEnvActivate 
+" endfunction
 function! s:python_bindings()
-  nnoremap <silent> <leader>md :call jedi#goto()<cr>
-  nnoremap <silent> <leader>mD :vs<cr><C-w><C-l>:call jedi#goto()<cr>
-  nnoremap <silent> <leader>mg :call jedi#goto_assignments()<cr>
-  nnoremap <silent> <leader>mr :call jedi#rename()<cr>
-  nnoremap <silent> <leader>mn :call jedi#usages()<cr>
+  nnoremap <buffer> <silent> <leader>md :lua vim.lsp.buf.definition()<CR>
+  nnoremap <buffer> <silent> <leader>mD :vsplit<CR><C-w><C-l>:lua vim.lsp.buf.definition()<CR>
+  nnoremap <buffer> <silent> <leader>mg :lua vim.lsp.buf.type_definition()<CR>
+  nnoremap <buffer> <silent> <leader>mr :lua vim.lsp.buf.rename()<CR>
+  nnoremap <buffer> <silent> <leader>mn :lua vim.lsp.buf.references()<CR>
+  nnoremap <buffer> <silent> K :lua vim.lsp.buf.hover()<CR>
   nnoremap <silent> <leader>mV :VirtualEnvActivate 
 endfunction
 
