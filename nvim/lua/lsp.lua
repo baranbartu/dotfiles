@@ -45,9 +45,10 @@ vim.lsp.config('pyright', {
   before_init = function(_, config)
     local python = project_python(config.root_dir)
     if python then
-      config.settings = vim.tbl_deep_extend('force', config.settings or {}, {
-        python = { pythonPath = python },
-      })
+      -- Change this table in place: the client keeps a reference to it, so a new
+      -- table would never reach the server.
+      config.settings.python = config.settings.python or {}
+      config.settings.python.pythonPath = python
     end
   end,
 })
