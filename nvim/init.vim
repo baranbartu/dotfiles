@@ -45,7 +45,7 @@ set wrap
 set textwidth=99
 set colorcolumn=100
 
-set completeopt=menu,noinsert,noselect
+set completeopt=menu,menuone,noinsert,noselect
 
 " To  show special characters in Vim
 set listchars=tab:▸\ ,eol:¬
@@ -283,6 +283,14 @@ let g:tagbar_type_rust = {
     \]
     \}
 
+" vim-go: keep :GoTest, :GoBuild and format-on-save; LSP features come from lua/lsp.lua
+let g:go_gopls_enabled = 0
+let g:go_code_completion_enabled = 0
+let g:go_def_mapping_enabled = 0
+let g:go_doc_keywordprg_enabled = 0
+let g:go_fmt_command = 'goimports'
+let g:go_imports_mode = 'goimports'
+
 " rust racer
 let g:racer_no_default_keymappings = 1
 
@@ -348,6 +356,8 @@ let g:ale_lint_on_text_changed = 'never'
 " https://jameschambers.co.uk/vim-typescript-slow
 " Temporary solution for slow typescript syntax highlighting issue
 set re=0
+
+lua require('lsp')
 
 "lua << EOF
 "local tabnine_enterprise_host = "https://tabnine.stg-teeny-toes.cell.us.nr-ops.net"

@@ -14,48 +14,11 @@ function! s:unite_bindings()
   nnoremap <silent><buffer><expr> <C-v> unite#do_action('vsplit')
 endfunction
 
-" function! s:python_bindings()
-"   " nnoremap <silent> <leader>md :call jedi#goto()<cr>
-"   " nnoremap <silent> <leader>mD :vs<cr><C-w><C-l>:call jedi#goto()<cr>
-"   " nnoremap <silent> <leader>mg :call jedi#goto_assignments()<cr>
-"   " nnoremap <silent> <leader>mr :call jedi#rename()<cr>
-"   " nnoremap <silent> <leader>mn :call jedi#usages()<cr>
-"   nnoremap <silent> <leader>mV :VirtualEnvActivate 
-" endfunction
-function! s:python_bindings()
-  nnoremap <buffer> <silent> <leader>md :lua vim.lsp.buf.definition()<CR>
-  nnoremap <buffer> <silent> <leader>mD :vsplit<CR><C-w><C-l>:lua vim.lsp.buf.definition()<CR>
-  nnoremap <buffer> <silent> <leader>mg :lua vim.lsp.buf.type_definition()<CR>
-  nnoremap <buffer> <silent> <leader>mr :lua vim.lsp.buf.rename()<CR>
-  nnoremap <buffer> <silent> <leader>mn :lua vim.lsp.buf.references()<CR>
-  nnoremap <buffer> <silent> K :lua vim.lsp.buf.hover()<CR>
-  nnoremap <silent> <leader>mV :VirtualEnvActivate 
-endfunction
-
 function! s:haskell_bindings()
   nnoremap <Leader>mt :GhcModType<CR>
   nnoremap <Leader>mi :GhcModInfo<CR>
   nnoremap <Leader>mI :GhcModInfoPreview<CR>
   nnoremap <Leader>mc :GhcModTypeClear<CR>
-endfunction
-
-function! s:go_bindings()
-	nmap <leader>md <Plug>(go-def)
-	nmap <leader>mt <Plug>(go-info)
-	nmap <leader>mi <Plug>(go-info)
-	nmap <leader>mr <Plug>(go-rename)
-endfunction
-
-function! s:rust_bindings()
-	nmap <buffer><leader>md <Plug>RacerGoToDefinitionDrect
-	nmap <buffer><leader>mD <Plug>RacerGoToDefinitionSplit
-	nmap <buffer><leader>mi <Plug>RacerShowDocumentation
-endfunction
-
-function! s:js_bindings()
-  nnoremap <silent> <Leader>md :TernDef<CR>
-  nnoremap <leader>mr :TernRename<cr>
-  nnoremap <silent> <leader>gf :call JsBeautify()<cr>
 endfunction
 
 function! s:general_bindings()
@@ -130,17 +93,15 @@ function! s:general_bindings()
 
   inoremap <expr> <C-j> pumvisible() ? "\<C-N>" : "\<C-j>"
   inoremap <expr> <C-k> pumvisible() ? "\<C-P>" : "\<C-k>"
+  inoremap <expr> <Tab> pumvisible() ? "\<C-N>" : "\<Tab>"
+  inoremap <expr> <S-Tab> pumvisible() ? "\<C-P>" : "\<S-Tab>"
 endfunction
 
 augroup bindings
 	autocmd!
 	autocmd VimEnter * call s:general_bindings()
 	autocmd FileType haskell call s:haskell_bindings()
-	autocmd FileType python,python.django call s:python_bindings()
 	autocmd FileType unite call s:unite_bindings()
-	autocmd FileType go call s:go_bindings()
-	autocmd FileType rust call s:rust_bindings()
-	autocmd FileType javascript call s:js_bindings()
 augroup END
 
 nnoremap <silent><bs> :nohlsearch<CR>
