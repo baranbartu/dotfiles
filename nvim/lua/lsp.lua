@@ -52,6 +52,36 @@ vim.lsp.config('pyright', {
   end,
 })
 
+-- pyright only speaks UTF-16, so make ruff match in the buffers they share.
+vim.lsp.config('ruff', {
+  capabilities = { general = { positionEncodings = { 'utf-16' } } },
+})
+
+-- Find the major version of the ESLint a project uses.
+local function eslint_major_version(root)
+  for dir in vim.fs.parents(root .. '/') do
+    local path = dir .. '/node_modules/eslint/package.json'
+    if vim.fn.filereadable(path) == 1 then
+      local package = vim.json.decode(table.concat(vim.fn.readfile(path), '\n'))
+      return tonumber(package.version:match('^%d+'))
+    end
+  end
+end
+
+-- ESLint 10 only has flat config and no longer exports the FlatESLint class that
+-- the server loads when useFlatConfig is on, so it reports nothing unless this is off.
+local eslint_before_init = vim.lsp.config.eslint.before_init
+vim.lsp.config('eslint', {
+  before_init = function(params, config)
+    eslint_before_init(params, config)
+    local major = config.root_dir and eslint_major_version(config.root_dir)
+    if major and major >= 10 then
+      config.settings.experimental = config.settings.experimental or {}
+      config.settings.experimental.useFlatConfig = false
+    end
+  end,
+})
+
 vim.lsp.config('gopls', {
   settings = { gopls = { staticcheck = true } },
 })
