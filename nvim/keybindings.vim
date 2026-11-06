@@ -27,7 +27,6 @@ function! s:general_bindings()
 	nnoremap N Nzzzv
 	nnoremap <leader>ss :Grepper -tool rg -quickfix -open -switch -nojump -prompt<cr>
 	nnoremap <leader>sS :Grepper -side -tool rg -prompt<cr>
-	nnoremap <silent><BS> :noh<cr>
 	nmap sg  <plug>(GrepperOperator)
 	xmap sg  <plug>(GrepperOperator)
 	nnoremap <leader>* :Grepper -tool rg -cword -noprompt<cr>
@@ -67,11 +66,8 @@ function! s:general_bindings()
 		echo map(synstack(line('.'), col('.')), 'synIDattr(v:val, "name")')
 	endfunc
 
-	" toggle background (actually toggle color scheme)
-	nnoremap  cob :<c-u>exe "colors" (g:colors_name =~# "dark"
-			\ ? substitute(g:colors_name, 'dark', 'light', '')
-			\ : substitute(g:colors_name, 'light', 'dark', '')
-			\ )<cr>
+	" toggle background
+	nnoremap <silent> cob :<c-u>let &background = (&background ==# 'dark' ? 'light' : 'dark')<cr>
 
   inoremap <expr> <C-j> pumvisible() ? "\<C-N>" : "\<C-j>"
   inoremap <expr> <C-k> pumvisible() ? "\<C-P>" : "\<C-k>"
