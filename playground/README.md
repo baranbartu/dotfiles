@@ -43,7 +43,8 @@ In a clean file, put the cursor on `greet` where it's called:
 
 Then check the rest:
 
-- **Completion:** type `gre` on a new line. The menu should open, and `<Tab>`, `<C-j>` and `<C-k>` should move through it.
+- **Completion:** type `gre` on a new line. The menu should open, `<Tab>` should move down and `<S-Tab>` or `<C-k>` up.
+- **Snippets:** type `func` on an empty line and press `<C-j>`. It should expand into a function.
 - **Diagnostics:** open each issues file. Each one has comments saying what should be reported.
 - **Python virtualenv:** in `uses_venv.py`, `,md` on `Console` should open a file under `.venv`.
 - **Go:** `:GoTest` should pass. Messy formatting should be fixed when you save.

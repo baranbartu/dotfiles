@@ -69,7 +69,7 @@ function! s:general_bindings()
 	" toggle background
 	nnoremap <silent> cob :<c-u>let &background = (&background ==# 'dark' ? 'light' : 'dark')<cr>
 
-  inoremap <expr> <C-j> pumvisible() ? "\<C-N>" : "\<C-j>"
+  " <C-j> is left to UltiSnips for expanding snippets.
   inoremap <expr> <C-k> pumvisible() ? "\<C-P>" : "\<C-k>"
   inoremap <expr> <Tab> pumvisible() ? "\<C-N>" : "\<Tab>"
   inoremap <expr> <S-Tab> pumvisible() ? "\<C-P>" : "\<S-Tab>"
